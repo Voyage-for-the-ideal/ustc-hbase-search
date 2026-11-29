@@ -12,14 +12,14 @@ from urllib.parse import parse_qs, urlencode, urlsplit, urlunsplit
 
 from .crawl import (
     PERSONAL_LIST, Entry, FetchError, Fetcher, attachment_text, build_doc,
-    canonical, kind_of, strip_html, text_date,
+    SUPPORTED_ATTACHMENTS, canonical, kind_of, strip_html, text_date, valid_attachment,
 )
 from .text import clean, tokens
 
 WEBPLUS = r"/(?:_t[0-9]+/)?20\d{2}/\d{4}/c\d+a\d+/pagem?\.(?:htm|psp)"
 DETAIL = re.compile(
     WEBPLUS + r"|/article/\d+(?:/\d+)?/?|/Documentdownload/info\.aspx"
-    r"|/download/[^/]+|/(?:cn_mobile/)?(?:wdxz|xwgg|xxgk)_show/\d+\.html"
+    r"|/download/[^/]+/?|/(?:cn_mobile/)?(?:wdxz|xwgg|xxgk)_show/\d+\.html"
     r"|/iat/(?:x\d+|wdxz)/\d{8}/\d+\.html|/[^?#]+\.html/attachment/[^/]+",
     re.I,
 )
@@ -36,7 +36,7 @@ RESTRICTED = re.compile(r"仅供校内参考.{0,8}请勿外传|内部资料.{0,8
 LIST_CAP = 3
 DOC_CAP = 45
 KEYS = ("attempted_columns", "list_pages", "list_errors", "discovered",
-        "indexed", "html", "pdf", "docx", "skipped", "failed")
+        "indexed", "html", "pdf", "docx", "doc", "skipped", "failed")
 
 
 def write_json(path, obj):
@@ -87,15 +87,18 @@ def parse_page(base, body):
         raise FetchError("authentication_required")
 
 
-def take_links(markup, base, host, site_id):
+def take_links(markup, base, host, site_id, column=None):
     """Collect document URLs, not general site navigation."""
     for node in markup.select(NAV):
         node.decompose()
-    for link in markup.select("a[href], [onclick]"):
+    column = column or {}
+    for link in markup.select(column.get("links", "a[href], [onclick]")):
         url = portal_link(base, link, host)
         if not url or url == base:
             continue
         parts = urlsplit(url)
+        if not kind_of(url) and column.get("detail_path") and not re.fullmatch(column["detail_path"], parts.path):
+            continue
         if not kind_of(url) and not DETAIL.fullmatch(parts.path):
             continue
         if not kind_of(url) and parts.path.rstrip("/").endswith(("/index.html", "/all")):
@@ -120,7 +123,7 @@ def take_links(markup, base, host, site_id):
 
 def pagination(markup, base, column, host):
     seed = urlsplit(column["url"])
-    for link in markup.select(".wp_paging a[href], .pagination a[href], .pager a[href], .page a[href], .digg a[href], a[rel=next]"):
+    for link in markup.select(".wp_paging a[href], .pagination a[href], .pager a[href], .page a[href], .digg a[href], .nav-links a[href], a[rel=next]"):
         url = portal_link(base, link, host)
         if not url:
             continue
@@ -222,7 +225,7 @@ def _collect(site):
                     if column.get("kind") == "probe":
                         raise FetchError("no_public_document_column")
                     next_urls = list(pagination(markup, url, column, fetcher.host))
-                    entries = sorted(take_links(markup, url, fetcher.host, site["id"]),
+                    entries = sorted(take_links(markup, url, fetcher.host, site["id"], column),
                                      key=lambda item: not bool(kind_of(item.url)))
                     if not entries:
                         raise FetchError("no_document_links")
@@ -247,11 +250,11 @@ def _collect(site):
             try:
                 if PERSONAL_LIST.search(entry.title) or PERSONAL_ADDENDUM.search(entry.title):
                     raise FetchError("possible_personal_record")
-                if fmt and fmt not in {"pdf", "docx"}:
+                if fmt and fmt not in SUPPORTED_ATTACHMENTS:
                     raise FetchError("unsupported_format")
                 url, raw = fetcher.get(entry.url)
                 if fmt:
-                    if (fmt == "pdf" and b"%PDF-" not in raw[:1024]) or (fmt == "docx" and not raw.startswith(b"PK")):
+                    if not valid_attachment(raw, fmt):
                         raise FetchError("unexpected_attachment")
                     try:
                         body = attachment_text(raw, fmt)
@@ -344,6 +347,7 @@ def merge(sites, out, core, parts):
                         published[row["id"]] = row
         all_stats[key] = {
             "name": site["name"], "reference": site["reference"], "reference_url": site["reference_url"],
+            "wave": site.get("wave", 2),
             **{field: counts[field] for field in KEYS},
             "status": "indexed" if counts["indexed"] else "zero_yield",
             "columns": columns, "reasons": dict(sorted(reasons.items())),
@@ -352,7 +356,7 @@ def merge(sites, out, core, parts):
     with (out / "corpus.jsonl").open("w", encoding="utf-8", newline="\n") as handle:
         for doc_id in sorted(published):
             handle.write(json.dumps(published[doc_id], ensure_ascii=False, sort_keys=True) + "\n")
-    totals = {key: sum(row[key] for row in all_stats.values()) for key in ("indexed", "html", "pdf", "docx")}
+    totals = {key: sum(row[key] for row in all_stats.values()) for key in ("indexed", "html", "pdf", "docx", "doc")}
     assert totals["indexed"] == len(published)
     report = {"totals": totals, "reference_sites": sum(site["reference"] for site in sites),
               "reference_sites_indexed": sum(row["reference"] and row["indexed"] > 0 for row in all_stats.values()),

@@ -12,7 +12,7 @@ class ExpandedTests(unittest.TestCase):
     def test_pdf_reference_inventory(self):
         items = json.loads((ROOT / "config/reference_sites.json").read_text(encoding="utf-8"))
         self.assertEqual(sum(item["reference"] for item in items), 23)
-        self.assertEqual({item["id"] for item in items if not item["reference"]}, {"gradschool"})
+        self.assertEqual({item["id"] for item in items if not item["reference"]}, {"gradschool", "oic", "arch", "xxgk", "physics"})
         self.assertEqual(len({item["id"] for item in items}), len(items))
         for item in items:
             for column in item["columns"]:

@@ -5,6 +5,7 @@ import io
 import json
 import logging
 import re
+import subprocess
 import time
 import zipfile
 from collections import Counter, deque
@@ -25,6 +26,8 @@ AGENT = "USTCCourseSearch"
 LIMIT = 20 * 1024 * 1024
 PAGE_PATH = re.compile(r"^/20\d{2}/\d{4}/c\d+a\d+/page(?:m)?\.(?:htm|psp)$")
 ATTACHMENT = re.compile(r"\.(pdf|docx?|xlsx?|pptx?|zip|rar|7z|wps)$", re.I)
+SUPPORTED_ATTACHMENTS = frozenset({"pdf", "docx", "doc"})
+OLE_MAGIC = bytes.fromhex("d0 cf 11 e0 a1 b1 1a e1")
 DATE = re.compile(r"(20\d{2})[-./年](\d{1,2})[-./月](\d{1,2})")
 # Omit entries likely to contain individual records rather than blank forms.
 PERSONAL_LIST = re.compile(r"获奖名单|学[生籍]信息汇总|档案去向汇总|[评初]审结果公示|名单公示")
@@ -108,7 +111,29 @@ def article(markup, title):
     return title, clean(content.get_text(" ", strip=True)), attachments
 
 
+def valid_attachment(data, fmt):
+    if fmt == "pdf":
+        return b"%PDF-" in data[:1024]
+    if fmt == "docx":
+        return data.startswith(b"PK")
+    if fmt == "doc":
+        return data.startswith(OLE_MAGIC)
+    return False
+
+
+def legacy_doc_text(data):
+    if not data.startswith(OLE_MAGIC):
+        raise ValueError("Expected a binary Word compound document")
+    result = subprocess.run(
+        ["antiword", "-m", "UTF-8.txt", "-"], input=data,
+        capture_output=True, check=True, timeout=15,
+    )
+    return clean(result.stdout.decode("utf-8", errors="replace"))
+
+
 def attachment_text(data, fmt):
+    if fmt == "doc":
+        return legacy_doc_text(data)
     stream = io.BytesIO(data)
     if fmt == "pdf":
         pdf = PdfReader(stream)
@@ -283,11 +308,11 @@ def _crawl_pages(site, fetcher, pending, list_seen, details_pending, docs, seen,
         try:
             if PERSONAL_LIST.search(entry.title):
                 raise FetchError("possible_personal_record")
-            if fmt and fmt not in {"pdf", "docx"}:
+            if fmt and fmt not in SUPPORTED_ATTACHMENTS:
                 raise FetchError("unsupported_format")
             final, data = fetcher.get(entry.url)
             if fmt:
-                if fmt == "pdf" and b"%PDF-" not in data[:1024] or fmt == "docx" and not data.startswith(b"PK"):
+                if not valid_attachment(data, fmt):
                     raise FetchError("unexpected_attachment")
                 try:
                     body = attachment_text(data, fmt)
@@ -339,14 +364,14 @@ def run_crawl(config, out_dir):
                     counts[doc["type"]] += 1
             all_stats[site["id"]] = {
                 "name": site["name"], **{key: counts[key] for key in (
-                    "list_pages", "list_errors", "discovered", "indexed", "html", "pdf", "docx", "skipped", "failed",
+                    "list_pages", "list_errors", "discovered", "indexed", "html", "pdf", "docx", "doc", "skipped", "failed",
                 )}, "reasons": dict(sorted(reasons.items())),
             }
             print(json.dumps({site["id"]: all_stats[site["id"]]}, ensure_ascii=False), flush=True)
     with (out_dir / "corpus.jsonl").open("w", encoding="utf-8", newline="\n") as output:
         for doc_id in sorted(published):
             output.write(json.dumps(published[doc_id], ensure_ascii=False, sort_keys=True) + "\n")
-    totals = {key: sum(site[key] for site in all_stats.values()) for key in ("indexed", "html", "pdf", "docx")}
+    totals = {key: sum(site[key] for site in all_stats.values()) for key in ("indexed", "html", "pdf", "docx", "doc")}
     report = {"totals": totals, "sites": all_stats}
     (out_dir / "coverage.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return report

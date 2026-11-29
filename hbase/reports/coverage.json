@@ -1,9 +1,10 @@
 {
   "totals": {
-    "indexed": 418,
-    "html": 220,
-    "pdf": 74,
-    "docx": 124
+    "indexed": 632,
+    "html": 244,
+    "pdf": 78,
+    "docx": 136,
+    "doc": 174
   },
   "reference_sites": 23,
   "reference_sites_indexed": 20,
@@ -12,15 +13,17 @@
       "name": "人工智能与数据科学学院",
       "reference": true,
       "reference_url": "https://saids.ustc.edu.cn/main.htm",
+      "wave": 2,
       "attempted_columns": 1,
       "list_pages": 1,
       "list_errors": 0,
       "discovered": 11,
-      "indexed": 6,
+      "indexed": 9,
       "html": 3,
       "pdf": 0,
       "docx": 3,
-      "skipped": 4,
+      "doc": 3,
+      "skipped": 1,
       "failed": 1,
       "status": "indexed",
       "columns": [
@@ -35,14 +38,14 @@
       ],
       "reasons": {
         "http_403": 1,
-        "no_text": 1,
-        "unsupported_format": 3
+        "no_text": 1
       }
     },
     "zsb": {
       "name": "本科招生网",
       "reference": true,
       "reference_url": "https://zsb.ustc.edu.cn/main.htm",
+      "wave": 2,
       "attempted_columns": 1,
       "list_pages": 1,
       "list_errors": 0,
@@ -51,6 +54,7 @@
       "html": 4,
       "pdf": 3,
       "docx": 0,
+      "doc": 0,
       "skipped": 0,
       "failed": 0,
       "status": "indexed",
@@ -71,15 +75,17 @@
       "name": "就业信息网",
       "reference": true,
       "reference_url": "https://www.job.ustc.edu.cn/",
+      "wave": 2,
       "attempted_columns": 1,
       "list_pages": 1,
       "list_errors": 0,
       "discovered": 12,
-      "indexed": 8,
+      "indexed": 12,
       "html": 6,
       "pdf": 0,
       "docx": 2,
-      "skipped": 4,
+      "doc": 4,
+      "skipped": 0,
       "failed": 0,
       "status": "indexed",
       "columns": [
@@ -92,23 +98,23 @@
           "page_cap_reached": false
         }
       ],
-      "reasons": {
-        "unsupported_format": 4
-      }
+      "reasons": {}
     },
     "teach": {
       "name": "教务处",
       "reference": true,
       "reference_url": "https://www.teach.ustc.edu.cn/",
+      "wave": 2,
       "attempted_columns": 2,
       "list_pages": 3,
       "list_errors": 0,
       "discovered": 45,
-      "indexed": 38,
+      "indexed": 39,
       "html": 2,
       "pdf": 36,
       "docx": 0,
-      "skipped": 7,
+      "doc": 1,
+      "skipped": 6,
       "failed": 0,
       "status": "indexed",
       "columns": [
@@ -133,23 +139,24 @@
       ],
       "reasons": {
         "document_cap_reached": 1,
-        "no_text": 6,
-        "unsupported_format": 1
+        "no_text": 6
       }
     },
     "finance": {
       "name": "财务处",
       "reference": true,
       "reference_url": "https://finance.ustc.edu.cn/main.htm",
+      "wave": 2,
       "attempted_columns": 1,
       "list_pages": 5,
       "list_errors": 0,
       "discovered": 105,
-      "indexed": 38,
+      "indexed": 55,
       "html": 19,
       "pdf": 17,
       "docx": 2,
-      "skipped": 51,
+      "doc": 17,
+      "skipped": 34,
       "failed": 16,
       "status": "indexed",
       "columns": [
@@ -164,23 +171,25 @@
       "reasons": {
         "http_403": 16,
         "no_text": 7,
-        "unsupported_format": 44
+        "unsupported_format": 27
       }
     },
     "stuhome": {
       "name": "学工在线",
       "reference": true,
       "reference_url": "https://stuhome.ustc.edu.cn/main.htm",
+      "wave": 2,
       "attempted_columns": 1,
       "list_pages": 5,
       "list_errors": 0,
       "discovered": 85,
-      "indexed": 35,
+      "indexed": 51,
       "html": 23,
       "pdf": 3,
       "docx": 9,
-      "skipped": 50,
-      "failed": 0,
+      "doc": 16,
+      "skipped": 32,
+      "failed": 2,
       "status": "indexed",
       "columns": [
         {
@@ -192,24 +201,27 @@
         }
       ],
       "reasons": {
+        "doc_parse_CalledProcessError": 2,
         "no_text": 14,
         "possible_personal_record": 1,
-        "unsupported_format": 35
+        "unsupported_format": 17
       }
     },
     "yz": {
       "name": "研究生招生在线",
       "reference": true,
       "reference_url": "https://yz.ustc.edu.cn/",
+      "wave": 2,
       "attempted_columns": 1,
       "list_pages": 1,
       "list_errors": 0,
       "discovered": 20,
-      "indexed": 10,
+      "indexed": 19,
       "html": 0,
       "pdf": 1,
       "docx": 9,
-      "skipped": 10,
+      "doc": 9,
+      "skipped": 1,
       "failed": 0,
       "status": "indexed",
       "columns": [
@@ -223,23 +235,24 @@
         }
       ],
       "reasons": {
-        "no_text": 1,
-        "unsupported_format": 9
+        "no_text": 1
       }
     },
     "bwc": {
       "name": "保卫与校园管理处",
       "reference": true,
       "reference_url": "https://bwc.ustc.edu.cn/main.htm",
+      "wave": 2,
       "attempted_columns": 1,
       "list_pages": 2,
       "list_errors": 0,
       "discovered": 41,
-      "indexed": 34,
+      "indexed": 38,
       "html": 18,
       "pdf": 0,
       "docx": 16,
-      "skipped": 7,
+      "doc": 4,
+      "skipped": 3,
       "failed": 0,
       "status": "indexed",
       "columns": [
@@ -254,22 +267,24 @@
       ],
       "reasons": {
         "no_text": 2,
-        "unsupported_format": 5
+        "unsupported_format": 1
       }
     },
     "press": {
       "name": "出版社",
       "reference": true,
       "reference_url": "https://press.ustc.edu.cn/main.htm",
+      "wave": 2,
       "attempted_columns": 1,
       "list_pages": 1,
       "list_errors": 0,
       "discovered": 45,
-      "indexed": 27,
+      "indexed": 32,
       "html": 20,
       "pdf": 3,
       "docx": 4,
-      "skipped": 18,
+      "doc": 5,
+      "skipped": 13,
       "failed": 0,
       "status": "indexed",
       "columns": [
@@ -285,22 +300,24 @@
       "reasons": {
         "document_cap_reached": 1,
         "no_text": 1,
-        "unsupported_format": 17
+        "unsupported_format": 12
       }
     },
     "ispc": {
       "name": "信息科学实验中心",
       "reference": true,
       "reference_url": "https://ispc.ustc.edu.cn/_web/main.psp",
+      "wave": 2,
       "attempted_columns": 2,
       "list_pages": 1,
       "list_errors": 1,
       "discovered": 21,
-      "indexed": 12,
+      "indexed": 19,
       "html": 11,
       "pdf": 0,
       "docx": 1,
-      "skipped": 9,
+      "doc": 7,
+      "skipped": 2,
       "failed": 1,
       "status": "indexed",
       "columns": [
@@ -327,13 +344,14 @@
       ],
       "reasons": {
         "official_entry_error": 1,
-        "unsupported_format": 9
+        "unsupported_format": 2
       }
     },
     "zhb": {
       "name": "科技成果转化处",
       "reference": true,
       "reference_url": "https://zhb.ustc.edu.cn/main.htm",
+      "wave": 2,
       "attempted_columns": 1,
       "list_pages": 2,
       "list_errors": 0,
@@ -342,6 +360,7 @@
       "html": 0,
       "pdf": 0,
       "docx": 0,
+      "doc": 0,
       "skipped": 16,
       "failed": 0,
       "status": "zero_yield",
@@ -363,6 +382,7 @@
       "name": "校团委（青春科大）",
       "reference": true,
       "reference_url": "https://young.ustc.edu.cn/xtwryxx/list.htm",
+      "wave": 2,
       "attempted_columns": 1,
       "list_pages": 0,
       "list_errors": 1,
@@ -371,6 +391,7 @@
       "html": 0,
       "pdf": 0,
       "docx": 0,
+      "doc": 0,
       "skipped": 1,
       "failed": 0,
       "status": "zero_yield",
@@ -396,6 +417,7 @@
       "name": "国合部全球化学习平台",
       "reference": true,
       "reference_url": "https://vista.ustc.edu.cn/",
+      "wave": 2,
       "attempted_columns": 1,
       "list_pages": 0,
       "list_errors": 1,
@@ -404,6 +426,7 @@
       "html": 0,
       "pdf": 0,
       "docx": 0,
+      "doc": 0,
       "skipped": 1,
       "failed": 0,
       "status": "zero_yield",
@@ -429,6 +452,7 @@
       "name": "网络信息中心",
       "reference": true,
       "reference_url": "https://ustcnet.ustc.edu.cn/33490/list.htm",
+      "wave": 2,
       "attempted_columns": 3,
       "list_pages": 4,
       "list_errors": 0,
@@ -437,6 +461,7 @@
       "html": 9,
       "pdf": 0,
       "docx": 0,
+      "doc": 0,
       "skipped": 23,
       "failed": 0,
       "status": "indexed",
@@ -467,7 +492,8 @@
         }
       ],
       "reasons": {
-        "no_text": 22,
+        "campus_network_required": 1,
+        "no_text": 21,
         "possible_personal_record": 1
       }
     },
@@ -475,15 +501,17 @@
       "name": "资产与后勤保障处",
       "reference": true,
       "reference_url": "https://zhc.ustc.edu.cn/main.htm",
+      "wave": 2,
       "attempted_columns": 1,
       "list_pages": 1,
       "list_errors": 0,
       "discovered": 9,
-      "indexed": 4,
+      "indexed": 6,
       "html": 4,
       "pdf": 0,
       "docx": 0,
-      "skipped": 5,
+      "doc": 2,
+      "skipped": 3,
       "failed": 0,
       "status": "indexed",
       "columns": [
@@ -498,23 +526,25 @@
       ],
       "reasons": {
         "no_text": 1,
-        "unsupported_format": 4
+        "unsupported_format": 2
       }
     },
     "cs": {
       "name": "计算机科学与技术学院",
       "reference": true,
       "reference_url": "https://cs.ustc.edu.cn/main.htm",
+      "wave": 2,
       "attempted_columns": 4,
       "list_pages": 4,
       "list_errors": 0,
       "discovered": 41,
-      "indexed": 24,
+      "indexed": 34,
       "html": 6,
       "pdf": 2,
       "docx": 16,
-      "skipped": 17,
-      "failed": 0,
+      "doc": 10,
+      "skipped": 6,
+      "failed": 1,
       "status": "indexed",
       "columns": [
         {
@@ -550,23 +580,27 @@
         }
       ],
       "reasons": {
+        "doc_parse_CalledProcessError": 1,
+        "duplicate": 2,
         "no_text": 2,
-        "unsupported_format": 15
+        "unsupported_format": 2
       }
     },
     "cybersec": {
       "name": "网络空间安全学院",
       "reference": true,
       "reference_url": "https://cybersec.ustc.edu.cn/main.htm",
+      "wave": 2,
       "attempted_columns": 4,
       "list_pages": 5,
       "list_errors": 0,
       "discovered": 45,
-      "indexed": 36,
+      "indexed": 43,
       "html": 22,
       "pdf": 0,
       "docx": 14,
-      "skipped": 8,
+      "doc": 7,
+      "skipped": 1,
       "failed": 1,
       "status": "indexed",
       "columns": [
@@ -606,13 +640,14 @@
       "reasons": {
         "document_cap_reached": 1,
         "unexpected_attachment": 1,
-        "unsupported_format": 8
+        "unsupported_format": 1
       }
     },
     "sgy": {
       "name": "少年班学院",
       "reference": true,
       "reference_url": "https://sgy.ustc.edu.cn/main.htm",
+      "wave": 2,
       "attempted_columns": 1,
       "list_pages": 2,
       "list_errors": 0,
@@ -621,6 +656,7 @@
       "html": 7,
       "pdf": 0,
       "docx": 0,
+      "doc": 0,
       "skipped": 2,
       "failed": 0,
       "status": "indexed",
@@ -643,6 +679,7 @@
       "name": "数学科学学院",
       "reference": true,
       "reference_url": "https://math.ustc.edu.cn/main.htm",
+      "wave": 2,
       "attempted_columns": 3,
       "list_pages": 0,
       "list_errors": 1,
@@ -651,6 +688,7 @@
       "html": 0,
       "pdf": 1,
       "docx": 0,
+      "doc": 0,
       "skipped": 1,
       "failed": 1,
       "status": "indexed",
@@ -695,15 +733,17 @@
       "name": "信息科学技术学院",
       "reference": true,
       "reference_url": "https://sist.ustc.edu.cn/main.htm",
+      "wave": 2,
       "attempted_columns": 4,
       "list_pages": 5,
       "list_errors": 0,
       "discovered": 69,
-      "indexed": 42,
+      "indexed": 66,
       "html": 37,
       "pdf": 1,
       "docx": 4,
-      "skipped": 27,
+      "doc": 24,
+      "skipped": 3,
       "failed": 0,
       "status": "indexed",
       "columns": [
@@ -740,24 +780,27 @@
         }
       ],
       "reasons": {
+        "duplicate": 1,
         "no_text": 1,
-        "unsupported_format": 26
+        "unsupported_format": 1
       }
     },
     "sz": {
       "name": "苏州高等研究院",
       "reference": true,
       "reference_url": "https://sz.ustc.edu.cn/index.html",
+      "wave": 2,
       "attempted_columns": 2,
       "list_pages": 3,
       "list_errors": 0,
       "discovered": 45,
-      "indexed": 30,
+      "indexed": 35,
       "html": 22,
       "pdf": 5,
       "docx": 3,
-      "skipped": 15,
-      "failed": 0,
+      "doc": 5,
+      "skipped": 9,
+      "failed": 1,
       "status": "indexed",
       "columns": [
         {
@@ -779,25 +822,28 @@
         }
       ],
       "reasons": {
+        "doc_parse_CalledProcessError": 1,
         "document_cap_reached": 1,
         "no_text": 6,
         "too_large": 1,
-        "unsupported_format": 8
+        "unsupported_format": 2
       }
     },
     "sse": {
       "name": "软件学院",
       "reference": true,
       "reference_url": "https://sse.ustc.edu.cn/?pageid=210/main.htm",
+      "wave": 2,
       "attempted_columns": 1,
       "list_pages": 1,
       "list_errors": 0,
       "discovered": 14,
-      "indexed": 1,
+      "indexed": 12,
       "html": 0,
       "pdf": 1,
       "docx": 0,
-      "skipped": 13,
+      "doc": 11,
+      "skipped": 2,
       "failed": 0,
       "status": "indexed",
       "columns": [
@@ -811,22 +857,24 @@
         }
       ],
       "reasons": {
-        "unsupported_format": 13
+        "unsupported_format": 2
       }
     },
     "iat": {
       "name": "先进技术研究院",
       "reference": true,
       "reference_url": "https://iat.ustc.edu.cn/iat/index.html",
+      "wave": 2,
       "attempted_columns": 3,
       "list_pages": 3,
       "list_errors": 0,
       "discovered": 45,
-      "indexed": 30,
+      "indexed": 41,
       "html": 7,
       "pdf": 1,
       "docx": 22,
-      "skipped": 15,
+      "doc": 11,
+      "skipped": 4,
       "failed": 0,
       "status": "indexed",
       "columns": [
@@ -857,24 +905,25 @@
       ],
       "reasons": {
         "document_cap_reached": 1,
-        "duplicate": 1,
-        "no_text": 2,
-        "unsupported_format": 12
+        "duplicate": 2,
+        "no_text": 2
       }
     },
     "gradschool": {
       "name": "研究生院（首轮补充站）",
       "reference": false,
       "reference_url": "https://gradschool.ustc.edu.cn/column/41",
+      "wave": 2,
       "attempted_columns": 1,
       "list_pages": 2,
       "list_errors": 0,
       "discovered": 31,
-      "indexed": 19,
+      "indexed": 31,
       "html": 0,
       "pdf": 0,
       "docx": 19,
-      "skipped": 12,
+      "doc": 12,
+      "skipped": 0,
       "failed": 0,
       "status": "indexed",
       "columns": [
@@ -886,8 +935,201 @@
           "errors": []
         }
       ],
+      "reasons": {}
+    },
+    "oic": {
+      "name": "国际合作与交流部",
+      "reference": false,
+      "reference_url": "https://oic.ustc.edu.cn/download/",
+      "wave": 3,
+      "attempted_columns": 4,
+      "list_pages": 8,
+      "list_errors": 0,
+      "discovered": 45,
+      "indexed": 44,
+      "html": 21,
+      "pdf": 4,
+      "docx": 5,
+      "doc": 14,
+      "skipped": 1,
+      "failed": 0,
+      "status": "indexed",
+      "columns": [
+        {
+          "label": "下载中心",
+          "url": "https://oic.ustc.edu.cn/download/",
+          "detail_path": "/download/[^/]+/?",
+          "pages": 3,
+          "entries": 36,
+          "errors": [],
+          "page_cap_reached": true
+        },
+        {
+          "label": "出境文档",
+          "url": "https://oic.ustc.edu.cn/download-category/going-aborad-documents/",
+          "detail_path": "/download/[^/]+/?",
+          "pages": 3,
+          "entries": 30,
+          "errors": [],
+          "page_cap_reached": false
+        },
+        {
+          "label": "国际会议",
+          "url": "https://oic.ustc.edu.cn/download-category/international-conference-documents/",
+          "detail_path": "/download/[^/]+/?",
+          "pages": 1,
+          "entries": 3,
+          "errors": [],
+          "page_cap_reached": false
+        },
+        {
+          "label": "协议审核",
+          "url": "https://oic.ustc.edu.cn/download-category/agreement-signing-reviewing/",
+          "detail_path": "/download/[^/]+/?",
+          "pages": 1,
+          "entries": 1,
+          "errors": [],
+          "page_cap_reached": false
+        }
+      ],
       "reasons": {
-        "unsupported_format": 12
+        "document_cap_reached": 1,
+        "outside_site": 1
+      }
+    },
+    "arch": {
+      "name": "档案文博院",
+      "reference": false,
+      "reference_url": "https://arch.ustc.edu.cn/main.htm",
+      "wave": 3,
+      "attempted_columns": 1,
+      "list_pages": 1,
+      "list_errors": 0,
+      "discovered": 16,
+      "indexed": 16,
+      "html": 0,
+      "pdf": 0,
+      "docx": 6,
+      "doc": 10,
+      "skipped": 0,
+      "failed": 0,
+      "status": "indexed",
+      "columns": [
+        {
+          "label": "文档下载",
+          "url": "https://arch.ustc.edu.cn/wdxz_30505/list.htm",
+          "detail_path": "(?!)",
+          "pages": 1,
+          "entries": 16,
+          "errors": [],
+          "page_cap_reached": false
+        }
+      ],
+      "reasons": {}
+    },
+    "xxgk": {
+      "name": "信息公开网",
+      "reference": false,
+      "reference_url": "https://xxgk.ustc.edu.cn/main.htm",
+      "wave": 3,
+      "attempted_columns": 4,
+      "list_pages": 3,
+      "list_errors": 1,
+      "discovered": 6,
+      "indexed": 5,
+      "html": 3,
+      "pdf": 0,
+      "docx": 1,
+      "doc": 1,
+      "skipped": 0,
+      "failed": 2,
+      "status": "indexed",
+      "columns": [
+        {
+          "label": "信息公开指南",
+          "url": "https://xxgk.ustc.edu.cn/13747/list.htm",
+          "detail_path": "/20\\d{2}/\\d{4}/c13747a\\d+/pagem?\\.(?:htm|psp)",
+          "pages": 1,
+          "entries": 1,
+          "errors": [],
+          "page_cap_reached": false
+        },
+        {
+          "label": "依申请公开",
+          "url": "https://xxgk.ustc.edu.cn/13750/list.htm",
+          "detail_path": "/20\\d{2}/\\d{4}/c13750a\\d+/pagem?\\.(?:htm|psp)",
+          "pages": 1,
+          "entries": 1,
+          "errors": [],
+          "page_cap_reached": false
+        },
+        {
+          "label": "学校章程和规章制度",
+          "url": "https://xxgk.ustc.edu.cn/13824/list.htm",
+          "detail_path": "/20\\d{2}/\\d{4}/c13824a\\d+/pagem?\\.(?:htm|psp)",
+          "pages": 1,
+          "entries": 1,
+          "errors": [],
+          "page_cap_reached": false
+        },
+        {
+          "label": "学生申诉办法",
+          "url": "https://xxgk.ustc.edu.cn/xsssbf/list.htm",
+          "pages": 0,
+          "entries": 0,
+          "errors": [
+            "no_document_links"
+          ],
+          "page_cap_reached": false
+        }
+      ],
+      "reasons": {
+        "no_document_links": 1,
+        "unexpected_attachment": 1
+      }
+    },
+    "physics": {
+      "name": "物理学院",
+      "reference": false,
+      "reference_url": "https://physics.ustc.edu.cn/ywgk/list.htm",
+      "wave": 3,
+      "attempted_columns": 2,
+      "list_pages": 2,
+      "list_errors": 0,
+      "discovered": 10,
+      "indexed": 1,
+      "html": 0,
+      "pdf": 0,
+      "docx": 0,
+      "doc": 1,
+      "skipped": 4,
+      "failed": 5,
+      "status": "indexed",
+      "columns": [
+        {
+          "label": "文档表格",
+          "url": "https://physics.ustc.edu.cn/3574/list.htm",
+          "detail_path": "/20\\d{2}/\\d{4}/c3574a\\d+/pagem?\\.(?:htm|psp)",
+          "pages": 1,
+          "entries": 5,
+          "errors": [],
+          "page_cap_reached": false
+        },
+        {
+          "label": "财务文档",
+          "url": "https://physics.ustc.edu.cn/cwwd/list.htm",
+          "detail_path": "/20\\d{2}/\\d{4}/c17949a\\d+/pagem?\\.(?:htm|psp)",
+          "links": "blockquote.hero-unify a[href]",
+          "pages": 1,
+          "entries": 5,
+          "errors": [],
+          "page_cap_reached": false
+        }
+      ],
+      "reasons": {
+        "campus_network_required": 3,
+        "duplicate": 1,
+        "http_403": 5
       }
     }
   }

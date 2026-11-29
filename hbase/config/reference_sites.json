@@ -355,5 +355,96 @@
     "reference": false,
     "core": true,
     "columns": []
+  },
+  {
+    "id": "oic",
+    "name": "国际合作与交流部",
+    "reference_url": "https://oic.ustc.edu.cn/download/",
+    "columns": [
+      {
+        "label": "下载中心",
+        "url": "https://oic.ustc.edu.cn/download/",
+        "detail_path": "/download/[^/]+/?"
+      },
+      {
+        "label": "出境文档",
+        "url": "https://oic.ustc.edu.cn/download-category/going-aborad-documents/",
+        "detail_path": "/download/[^/]+/?"
+      },
+      {
+        "label": "国际会议",
+        "url": "https://oic.ustc.edu.cn/download-category/international-conference-documents/",
+        "detail_path": "/download/[^/]+/?"
+      },
+      {
+        "label": "协议审核",
+        "url": "https://oic.ustc.edu.cn/download-category/agreement-signing-reviewing/",
+        "detail_path": "/download/[^/]+/?"
+      }
+    ],
+    "reference": false,
+    "wave": 3
+  },
+  {
+    "id": "arch",
+    "name": "档案文博院",
+    "reference_url": "https://arch.ustc.edu.cn/main.htm",
+    "columns": [
+      {
+        "label": "文档下载",
+        "url": "https://arch.ustc.edu.cn/wdxz_30505/list.htm",
+        "detail_path": "(?!)"
+      }
+    ],
+    "reference": false,
+    "wave": 3
+  },
+  {
+    "id": "xxgk",
+    "name": "信息公开网",
+    "reference_url": "https://xxgk.ustc.edu.cn/main.htm",
+    "columns": [
+      {
+        "label": "信息公开指南",
+        "url": "https://xxgk.ustc.edu.cn/13747/list.htm",
+        "detail_path": "/20\\d{2}/\\d{4}/c13747a\\d+/pagem?\\.(?:htm|psp)"
+      },
+      {
+        "label": "依申请公开",
+        "url": "https://xxgk.ustc.edu.cn/13750/list.htm",
+        "detail_path": "/20\\d{2}/\\d{4}/c13750a\\d+/pagem?\\.(?:htm|psp)"
+      },
+      {
+        "label": "学校章程和规章制度",
+        "url": "https://xxgk.ustc.edu.cn/13824/list.htm",
+        "detail_path": "/20\\d{2}/\\d{4}/c13824a\\d+/pagem?\\.(?:htm|psp)"
+      },
+      {
+        "label": "学生申诉办法",
+        "url": "https://xxgk.ustc.edu.cn/xsssbf/list.htm"
+      }
+    ],
+    "reference": false,
+    "wave": 3
+  },
+  {
+    "id": "physics",
+    "name": "物理学院",
+    "reference_url": "https://physics.ustc.edu.cn/ywgk/list.htm",
+    "columns": [
+      {
+        "label": "文档表格",
+        "url": "https://physics.ustc.edu.cn/3574/list.htm",
+        "detail_path": "/20\\d{2}/\\d{4}/c3574a\\d+/pagem?\\.(?:htm|psp)"
+      },
+      {
+        "label": "财务文档",
+        "url": "https://physics.ustc.edu.cn/cwwd/list.htm",
+        "detail_path": "/20\\d{2}/\\d{4}/c17949a\\d+/pagem?\\.(?:htm|psp)",
+        "links": "blockquote.hero-unify a[href]"
+      }
+    ],
+    "reference": false,
+    "wave": 3
   }
 ]

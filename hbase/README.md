@@ -1,59 +1,57 @@
 # 中科大公开文件检索
 
-大数据系统课程实验：优先采集中科大各站公开下载目录、表格和文档。HDFS 存语料，YARN MapReduce 构建倒排索引，HBase 提供在线检索。
+大数据系统课程实验：优先采集中科大官网公开发布的表格、下载文档和办事指南。HDFS 存语料，YARN MapReduce 构建倒排索引，HBase 提供在线检索。
 
-- [扩站验收与延迟测量](RESULTS.md) · [逐站、逐栏目统计](reports/coverage.json) · [首轮 5 栏目验收](reports/first-pass.md)
-- [作业 PDF 的 23 个参考站点和实际栏目配置](config/reference_sites.json)；另保留首轮的研究生院补充站，单独计数。
+- [最新验收](RESULTS.md) · [逐站、逐栏目统计](reports/coverage.json) · [上一轮验收与性能测量](reports/second-pass.md) · [首轮验收](reports/first-pass.md)
+- [23 个作业参考站点及补充站点](config/reference_sites.json) · [从私有 GitHub 仓库直接部署到 Linux](docs/github-linux.md)
 
-## 在 WSL Ubuntu 24.04 运行
+## 在 Ubuntu 24.04 x86_64（或 WSL）运行
 
-从 Ubuntu shell 进入本目录。默认把软件包、虚拟环境、日志和服务数据放在 `~/.local/ustc-hbase-search`。网页、HBase Thrift 等端点绑定本机回环地址；YARN Shuffle 使用 Hadoop 默认监听方式，只在本地实验环境运行，保持入站防火墙开启。请勿与占用相同端口的其他集群同时运行。
+从 Ubuntu shell 进入本目录。默认把软件包、虚拟环境、日志和服务数据放在 `~/.local/ustc-hbase-search`。网页、HBase Thrift 等端点绑定本机回环地址；保留入站防火墙，YARN Shuffle 使用 Hadoop 默认监听方式。请勿与占用相同端口的集群同时运行。
 
 ```bash
 sudo apt-get update
-sudo apt-get install openjdk-11-jdk-headless python3-venv curl
+sudo apt-get install -y openjdk-11-jdk-headless python3-venv curl antiword
+export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
 bash scripts/install.sh
 bash scripts/cluster.sh start
 py="$HOME/.local/ustc-hbase-search/venv/bin/python"
 "$py" -m unittest discover -s tests -v
 ```
 
-首次安装可用合成样例验证服务：
+第一次安装，可先用合成样例验证集群：
 
 ```bash
 USTC_TABLE_PREFIX=ustc_smoke_ bash scripts/build.sh tests/fixture.jsonl
 USTC_TABLE_PREFIX=ustc_smoke_ "$py" -m ustc_search query 原件
 ```
 
-采集扩站语料并运行搜索：
+采集语料、建索引并启动搜索：
 
 ```bash
 bash scripts/crawl-expanded.sh
-export USTC_TABLE_PREFIX=ustc_expanded_
-bash scripts/build.sh data/expanded/corpus.jsonl
+export USTC_TABLE_PREFIX=ustc_wave3_
+bash scripts/build.sh data/wave3/corpus.jsonl
 "$py" -m ustc_search count
-"$py" -m ustc_search evaluate tests/gold.json --corpus data/expanded/corpus.jsonl
-"$py" -m ustc_search evaluate tests/gold_expanded.json --corpus data/expanded/corpus.jsonl
-"$py" -m ustc_search.benchmark
 "$py" -m ustc_search serve
 ```
 
-打开 [本地检索页](http://127.0.0.1:5000/)。启动过服务且已有验收快照的本机，可跳过采集和建索引，设置相同的 `USTC_TABLE_PREFIX` 后直接启动网页。结束时退出网页服务，再运行 `bash scripts/cluster.sh stop`。
+打开 [本地检索页](http://127.0.0.1:5000/)。若已加载过同一快照，可直接设置同一表前缀后启动网页。远程演示时，本机用 `ssh -N -L 127.0.0.1:15000:127.0.0.1:5000 server` 建立隧道，再访问 [127.0.0.1:15000](http://127.0.0.1:15000/)；公网侧无需开放 HBase/Hadoop/Flask 端口。用完先退出网页服务，再运行 `bash scripts/cluster.sh stop`。
 
 ## 重跑验收
 
-先启动实验集群并生成扩站语料，然后运行：
+先启动实验集群并生成对应语料，再运行：
 
 ```bash
 bash scripts/verify-expanded.sh
 "$py" scripts/render-results.py --date "$(date +%F)"
 ```
 
-这会用同一份 HDFS 语料运行两次 MapReduce，并比较 HBase 计数与索引校验值。查询期望值基于本次可访问的站点；若源站变更，先检查验收集中的原文链接。
+验收会用同一份 HDFS 语料两次运行 MapReduce，比较 HBase 计数和索引校验值，并跑三组查询。现场源站变化时，先检查验收集里的原文链接。可另运行 `"$py" -m ustc_search.benchmark` 测试本机 HTTP 查询延迟。
 
 ## 采集与搜索口径
 
-- 只访问配置中的官方主机。先查 robots；每站单路请求，间隔至少一秒。新增栏目通常每栏目最多 3 页、每站最多 45 个不同条目，首轮 5 栏目仍按原规则采集。下载类栏目优先，无同站下载入口时才使用公开章程、指南或相关文件。
-- 支持 HTML、PDF 和 DOCX 正文；旧版 Office 格式、无可提取文本、登录或仅校内访问的条目分别统计。HTML 按规范化 URL 去重，附件按内容哈希去重。只把统计、配置、代码和测试样例提交到 GitHub，语料和抓取数据留在本地。
-- MapReduce 按「词 + 文档 ID」汇总标题和正文命中。HBase 文档表存元数据与正文，索引表供查询按词前缀扫描。标题命中计 3 分、正文计 1 分，同分先按发布日期倒序。网页可切换仅标题基线。
-- 同一份语料重跑会覆盖同样的 HBase 行键；更换语料时给实验设置新表前缀（如 `ustc_next_`），以免留下旧索引。扩站和首轮验收使用不同表前缀。
+- 只访问配置中的官方主机；先查 robots，每站单路请求、约一秒或更长间隔。扩站通常每栏目最多 3 页、每站最多检查 45 个不同条目，首轮 5 栏目仍按原规则采集。
+- 支持 HTML、PDF、DOCX 和 Word 97–2003 OLE 格式的 `.doc` 正文。旧 Word 由限时的 `antiword` 子进程解析；扩展名与二进制类型不符、格式不支持或正文为空的文件按原因记录。采集原件和语料留在本地。
+- HTML 按规范化 URL 去重，附件按内容哈希去重。MapReduce 按词和文档 ID 汇总标题、正文命中。HBase 在线查询给标题 3 分、正文 1 分，同分优先较新发布日期。
+- 重导同一份语料覆盖相同行键；换语料时用新表前缀，例如 `ustc_next_`，以免混入旧索引。运行目录和本轮语料与上一轮分开保留。
