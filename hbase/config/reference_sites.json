@@ -1,0 +1,359 @@
+[
+  {
+    "id": "saids",
+    "name": "人工智能与数据科学学院",
+    "reference_url": "https://saids.ustc.edu.cn/main.htm",
+    "reference": true,
+    "columns": [
+      {
+        "label": "文档下载",
+        "url": "https://saids.ustc.edu.cn/15443/list.htm"
+      }
+    ]
+  },
+  {
+    "id": "zsb",
+    "name": "本科招生网",
+    "reference_url": "https://zsb.ustc.edu.cn/main.htm",
+    "reference": true,
+    "columns": [
+      {
+        "label": "招生章程",
+        "url": "https://zsb.ustc.edu.cn/zszc_35550/list.htm",
+        "priority": "related"
+      }
+    ]
+  },
+  {
+    "id": "job",
+    "name": "就业信息网",
+    "reference_url": "https://www.job.ustc.edu.cn/",
+    "reference": true,
+    "columns": [
+      {
+        "label": "文档下载",
+        "url": "https://www.job.ustc.edu.cn/Documentdownload/index.aspx"
+      }
+    ]
+  },
+  {
+    "id": "teach",
+    "name": "教务处",
+    "reference_url": "https://www.teach.ustc.edu.cn/",
+    "reference": true,
+    "columns": [
+      {
+        "label": "文档下载",
+        "url": "https://www.teach.ustc.edu.cn/download/all"
+      },
+      {
+        "label": "常用教学管理文件",
+        "url": "https://www.teach.ustc.edu.cn/service/svc-teacher/12607.html",
+        "priority": "related",
+        "kind": "article"
+      }
+    ]
+  },
+  {
+    "id": "finance",
+    "name": "财务处",
+    "reference_url": "https://finance.ustc.edu.cn/main.htm",
+    "reference": true,
+    "core": true,
+    "columns": []
+  },
+  {
+    "id": "stuhome",
+    "name": "学工在线",
+    "reference_url": "https://stuhome.ustc.edu.cn/main.htm",
+    "reference": true,
+    "core": true,
+    "columns": []
+  },
+  {
+    "id": "yz",
+    "name": "研究生招生在线",
+    "reference_url": "https://yz.ustc.edu.cn/",
+    "reference": true,
+    "columns": [
+      {
+        "label": "文档下载",
+        "url": "https://yz.ustc.edu.cn/column/187?sourceType=0&navigationId=150&num=4"
+      }
+    ]
+  },
+  {
+    "id": "bwc",
+    "name": "保卫与校园管理处",
+    "reference_url": "https://bwc.ustc.edu.cn/main.htm",
+    "reference": true,
+    "columns": [
+      {
+        "label": "下载专区",
+        "url": "https://bwc.ustc.edu.cn/zlxz/list.htm"
+      }
+    ]
+  },
+  {
+    "id": "press",
+    "name": "出版社",
+    "reference_url": "https://press.ustc.edu.cn/main.htm",
+    "reference": true,
+    "columns": [
+      {
+        "label": "下载专区",
+        "url": "https://press.ustc.edu.cn/xzzq/main.htm"
+      }
+    ]
+  },
+  {
+    "id": "ispc",
+    "name": "信息科学实验中心",
+    "reference_url": "https://ispc.ustc.edu.cn/_web/main.psp",
+    "reference": true,
+    "columns": [
+      {
+        "label": "文档下载",
+        "url": "https://ispc.ustc.edu.cn/6299/list.htm"
+      },
+      {
+        "label": "PDF 参考入口（检查迁移情况）",
+        "url": "https://ispc.ustc.edu.cn/_web/main.psp",
+        "priority": "related",
+        "kind": "probe"
+      }
+    ]
+  },
+  {
+    "id": "zhb",
+    "name": "科技成果转化处",
+    "reference_url": "https://zhb.ustc.edu.cn/main.htm",
+    "reference": true,
+    "columns": [
+      {
+        "label": "文档下载",
+        "url": "https://zhb.ustc.edu.cn/18534/list.htm"
+      }
+    ]
+  },
+  {
+    "id": "young",
+    "name": "校团委（青春科大）",
+    "reference_url": "https://young.ustc.edu.cn/xtwryxx/list.htm",
+    "reference": true,
+    "columns": [
+      {
+        "label": "参考入口",
+        "url": "https://young.ustc.edu.cn/xtwryxx/list.htm",
+        "priority": "related",
+        "kind": "probe"
+      }
+    ]
+  },
+  {
+    "id": "vista",
+    "name": "国合部全球化学习平台",
+    "reference_url": "https://vista.ustc.edu.cn/",
+    "reference": true,
+    "columns": [
+      {
+        "label": "全球化学习平台",
+        "url": "https://vista.ustc.edu.cn/",
+        "priority": "related",
+        "kind": "probe"
+      }
+    ]
+  },
+  {
+    "id": "ustcnet",
+    "name": "网络信息中心",
+    "reference_url": "https://ustcnet.ustc.edu.cn/33490/list.htm",
+    "reference": true,
+    "columns": [
+      {
+        "label": "官方文件",
+        "url": "https://ustcnet.ustc.edu.cn/33419/list.htm"
+      },
+      {
+        "label": "网字文件",
+        "url": "https://ustcnet.ustc.edu.cn/33490/list.htm"
+      },
+      {
+        "label": "相关文件",
+        "url": "https://ustcnet.ustc.edu.cn/33492/list.htm"
+      }
+    ]
+  },
+  {
+    "id": "zhc",
+    "name": "资产与后勤保障处",
+    "reference_url": "https://zhc.ustc.edu.cn/main.htm",
+    "reference": true,
+    "columns": [
+      {
+        "label": "文档下载",
+        "url": "https://zhc.ustc.edu.cn/wdxzn/list.htm"
+      }
+    ]
+  },
+  {
+    "id": "cs",
+    "name": "计算机科学与技术学院",
+    "reference_url": "https://cs.ustc.edu.cn/main.htm",
+    "reference": true,
+    "core": true,
+    "columns": [
+      {
+        "label": "研究生教育文档下载",
+        "url": "https://cs.ustc.edu.cn/20165/list.htm"
+      },
+      {
+        "label": "党务文档下载",
+        "url": "https://cs.ustc.edu.cn/20181/list.htm"
+      },
+      {
+        "label": "学生工作文档下载",
+        "url": "https://cs.ustc.edu.cn/20186/list.htm"
+      }
+    ]
+  },
+  {
+    "id": "cybersec",
+    "name": "网络空间安全学院",
+    "reference_url": "https://cybersec.ustc.edu.cn/main.htm",
+    "reference": true,
+    "columns": [
+      {
+        "label": "本科生教育资料下载",
+        "url": "https://cybersec.ustc.edu.cn/zlxz/list.htm"
+      },
+      {
+        "label": "研究生教育资料下载",
+        "url": "https://cybersec.ustc.edu.cn/zlxz_23830/list.htm"
+      },
+      {
+        "label": "专题资料下载",
+        "url": "https://cybersec.ustc.edu.cn/zlxz_43114/list.htm"
+      },
+      {
+        "label": "党建资料下载",
+        "url": "https://cybersec.ustc.edu.cn/zlxz_34997/list.htm"
+      }
+    ]
+  },
+  {
+    "id": "sgy",
+    "name": "少年班学院",
+    "reference_url": "https://sgy.ustc.edu.cn/main.htm",
+    "reference": true,
+    "columns": [
+      {
+        "label": "招生信息",
+        "url": "https://sgy.ustc.edu.cn/37824/list.htm",
+        "priority": "related"
+      }
+    ]
+  },
+  {
+    "id": "math",
+    "name": "数学科学学院",
+    "reference_url": "https://math.ustc.edu.cn/main.htm",
+    "reference": true,
+    "columns": [
+      {
+        "label": "外事文档",
+        "url": "https://math.ustc.edu.cn/wswd/list.htm"
+      },
+      {
+        "label": "公开外事通知",
+        "url": "https://math.ustc.edu.cn/2025/1113/c18650a709024/pagem.psp",
+        "priority": "related",
+        "kind": "article"
+      },
+      {
+        "label": "数学科学学院教学简报",
+        "url": "https://math.ustc.edu.cn/_upload/article/files/6c/c7/c6c452a243b18280dc46346c272c/b96cbe81-a88d-40e4-8634-b849aba5359a.pdf",
+        "priority": "related",
+        "kind": "article"
+      }
+    ]
+  },
+  {
+    "id": "sist",
+    "name": "信息科学技术学院",
+    "reference_url": "https://sist.ustc.edu.cn/main.htm",
+    "reference": true,
+    "core": true,
+    "columns": [
+      {
+        "label": "研究生教育资料下载",
+        "url": "https://sist.ustc.edu.cn/5104/list.htm"
+      },
+      {
+        "label": "学生工作资料下载",
+        "url": "https://sist.ustc.edu.cn/5095/list.htm"
+      },
+      {
+        "label": "信息服务资料下载",
+        "url": "https://sist.ustc.edu.cn/5079/list.htm"
+      }
+    ]
+  },
+  {
+    "id": "sz",
+    "name": "苏州高等研究院",
+    "reference_url": "https://sz.ustc.edu.cn/index.html",
+    "reference": true,
+    "columns": [
+      {
+        "label": "相关表格",
+        "url": "https://sz.ustc.edu.cn/wdxz_list/120-1.html"
+      },
+      {
+        "label": "规章制度",
+        "url": "https://sz.ustc.edu.cn/wdxz_list/98-1.html",
+        "priority": "related"
+      }
+    ]
+  },
+  {
+    "id": "sse",
+    "name": "软件学院",
+    "reference_url": "https://sse.ustc.edu.cn/?pageid=210/main.htm",
+    "reference": true,
+    "columns": [
+      {
+        "label": "文档下载",
+        "url": "https://sse.ustc.edu.cn/wdxz_19877/list.htm"
+      }
+    ]
+  },
+  {
+    "id": "iat",
+    "name": "先进技术研究院",
+    "reference_url": "https://iat.ustc.edu.cn/iat/index.html",
+    "reference": true,
+    "columns": [
+      {
+        "label": "文档下载",
+        "url": "https://iat.ustc.edu.cn/iat/wdxz/"
+      },
+      {
+        "label": "人事文档下载",
+        "url": "https://iat.ustc.edu.cn/iat/x119/"
+      },
+      {
+        "label": "资源下载",
+        "url": "https://iat.ustc.edu.cn/iat/x161/"
+      }
+    ]
+  },
+  {
+    "id": "gradschool",
+    "name": "研究生院（首轮补充站）",
+    "reference_url": "https://gradschool.ustc.edu.cn/column/41",
+    "reference": false,
+    "core": true,
+    "columns": []
+  }
+]
