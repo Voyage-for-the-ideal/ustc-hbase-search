@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>中科大公开文件检索</title>
+  <style>
+    :root { color-scheme: light; --ink:#162638; --accent:#155567; --muted:#506373; --line:#d7e1e4; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,"Microsoft YaHei",sans-serif; color:var(--ink); background:#f3f7f7; line-height:1.6; }
+    main { max-width:760px; padding:48px 22px; margin:auto; }
+    h1 { font-size:clamp(26px,5vw,38px); line-height:1.2; letter-spacing:-.025em; margin:0 0 10px; }
+    .intro,.status { color:var(--muted); }
+    form { margin:26px 0 14px; }
+    .bar { display:flex; gap:8px; }
+    input[type=search] { width:100%; min-width:0; padding:11px 12px; font:inherit; border:1px solid var(--line); border-radius:8px; }
+    button { font:inherit; white-space:nowrap; padding:9px 15px; border:0; border-radius:8px; background:var(--accent); color:white; cursor:pointer; }
+    fieldset { margin:9px 0 0; padding:0; border:0; }
+    label { margin-right:14px; }
+    a { color:var(--accent); text-underline-offset:3px; overflow-wrap:anywhere; }
+    ol { padding:0; margin:0; list-style:none; }
+    li { padding:16px 18px; margin:0 0 10px; background:white; border:1px solid var(--line); border-radius:9px; }
+    h2 { font-size:18px; margin:4px 0; line-height:1.4; }
+    p { margin:6px 0; overflow-wrap:anywhere; }
+    .meta { font-size:13px; color:var(--muted); }
+  </style>
+</head>
+<body>
+<main>
+  <h1>中科大公开文件检索</h1>
+  <p class="intro">搜索五个公开下载栏目中的办事表格、指南和通知。</p>
+  <form action="/" method="get" role="search" aria-label="文件检索">
+    <div class="bar">
+      <input type="search" name="q" aria-label="关键词" maxlength="120" value="{{ q }}" placeholder="例如：研究生休学申请表">
+      <button type="submit">搜索</button>
+    </div>
+    <fieldset aria-label="搜索范围">
+      <label><input type="radio" name="mode" value="full" {% if mode == 'full' %}checked{% endif %}> 标题＋正文</label>
+      <label><input type="radio" name="mode" value="title" {% if mode == 'title' %}checked{% endif %}> 仅标题</label>
+    </fieldset>
+  </form>
+  {% if error %}
+    <p role="alert">搜索服务暂未就绪，请检查本地 HBase 服务。</p>
+  {% elif q and not results %}
+    <p class="status" role="status">未找到匹配文件。试试更短的关键词，或搜索标题和正文。</p>
+  {% elif results %}
+    <p class="status" role="status">显示 {{ results|length }} 条最相关结果</p>
+    <ol>
+      {% for item in results %}
+        <li>
+          <div class="meta">{{ item.publisher }} · {{ item.type|upper }}{% if item.date %} · {{ item.date }}{% endif %}</div>
+          <h2><a href="{{ item.url }}">{{ item.title }}</a></h2>
+          <p>{{ item.summary }}</p>
+          {% if item.source_url and item.source_url != item.url %}<a class="meta" href="{{ item.source_url }}">来源页面</a>{% endif %}
+        </li>
+      {% endfor %}
+    </ol>
+  {% else %}
+    <p class="status">输入关键词开始搜索。</p>
+  {% endif %}
+</main>
+</body>
+</html>

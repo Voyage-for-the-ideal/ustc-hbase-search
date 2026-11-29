@@ -1,0 +1,7 @@
+[
+  {"id":"finance","name":"财务处","url":"https://finance.ustc.edu.cn/xzzx/list.psp","kind":"webplus","list_path":"^/xzzx/list[0-9]*\\.(?:psp|htm)$"},
+  {"id":"sist","name":"信息科学技术学院","url":"https://sist.ustc.edu.cn/5111/list.htm","kind":"webplus","list_path":"^/5111/list[0-9]*\\.(?:psp|htm)$"},
+  {"id":"stuhome","name":"学工在线","url":"https://stuhome.ustc.edu.cn/2310/list.htm","kind":"webplus","list_path":"^/2310/list[0-9]*\\.(?:psp|htm)$"},
+  {"id":"gradschool","name":"研究生院","url":"https://gradschool.ustc.edu.cn/column/41","kind":"gradschool","list_path":"^/column/41$"},
+  {"id":"cs","name":"计算机科学与技术学院","url":"https://cs.ustc.edu.cn/20158/list.htm","kind":"webplus","list_path":"^/20158/list[0-9]*\\.(?:psp|htm)$"}
+]
