@@ -102,7 +102,7 @@ def main():
     output += [
         "",
         "这组数据说明本次本地串行查询的总耗时显著高于 Python 搜索线程 CPU 时间，优先排查连接和 HBase RPC，"
-        "但它不定位某一次具体 RPC，也不是 Java/C++ 对照测量或高并发压测。",
+        "旧表与新建表的存储和缓存状态不同，表格不是扩站前后的公平速度对照，也不是 Java/C++ 对照或并发压测。",
     ]
     Path("RESULTS.md").write_text("\n".join(output) + "\n", encoding="utf-8")
     Path("reports").mkdir(exist_ok=True)
