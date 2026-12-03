@@ -1,9 +1,10 @@
 from contextlib import contextmanager
 from datetime import date
+import os
 import unittest
 from unittest.mock import Mock, patch
 
-from ustc_search.store import parse_date, search
+from ustc_search.store import connect, parse_date, search
 from ustc_search.web import create_app
 
 
@@ -101,6 +102,27 @@ class SearchTests(unittest.TestCase):
         for value in ("", "2025-02-29", "2025-1-02", "20250102", "2025-W01-1", " 2025-01-02"):
             with self.subTest(value=value):
                 self.assertIsNone(parse_date(value))
+
+
+class ConnectionTests(unittest.TestCase):
+    def test_thrift_port_defaults_and_override(self):
+        for env, expected in ({}, 9090), ({"USTC_THRIFT_PORT": "19090"}, 19090):
+            with self.subTest(port=expected), patch.dict(os.environ, env, clear=True):
+                with patch("ustc_search.store.happybase.Connection") as client:
+                    with connect():
+                        pass
+                    client.assert_called_once_with(
+                        host="127.0.0.1", port=expected, timeout=15000, autoconnect=False,
+                    )
+
+    def test_invalid_thrift_port_does_not_connect(self):
+        for port in ("", "0", "65536", "1e3"):
+            with self.subTest(port=port), patch.dict(os.environ, {"USTC_THRIFT_PORT": port}):
+                with patch("ustc_search.store.happybase.Connection") as client:
+                    with self.assertRaisesRegex(ValueError, "Invalid USTC_THRIFT_PORT"):
+                        with connect():
+                            pass
+                    client.assert_not_called()
 
 
 class WebTests(unittest.TestCase):

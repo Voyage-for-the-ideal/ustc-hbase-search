@@ -22,7 +22,10 @@ def connect():
     prefix = os.environ.get("USTC_TABLE_PREFIX", "ustc_live_")
     if not PREFIX_PATTERN.fullmatch(prefix):
         raise ValueError("Invalid USTC_TABLE_PREFIX")
-    conn = happybase.Connection(host="127.0.0.1", port=9090, timeout=15000, autoconnect=False)
+    port = os.environ.get("USTC_THRIFT_PORT", "9090")
+    if not re.fullmatch(r"[0-9]{1,5}", port) or not 1 <= int(port) <= 65535:
+        raise ValueError("Invalid USTC_THRIFT_PORT")
+    conn = happybase.Connection(host="127.0.0.1", port=int(port), timeout=15000, autoconnect=False)
     conn.open()
     try:
         yield conn, prefix
