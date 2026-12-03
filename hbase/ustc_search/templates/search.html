@@ -4,60 +4,139 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>中科大公开文件检索</title>
-  <style>
-    :root { color-scheme: light; --ink:#162638; --accent:#155567; --muted:#506373; --line:#d7e1e4; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,"Microsoft YaHei",sans-serif; color:var(--ink); background:#f3f7f7; line-height:1.6; }
-    main { max-width:760px; padding:48px 22px; margin:auto; }
-    h1 { font-size:clamp(26px,5vw,38px); line-height:1.2; letter-spacing:-.025em; margin:0 0 10px; }
-    .intro,.status { color:var(--muted); }
-    form { margin:26px 0 14px; }
-    .bar { display:flex; gap:8px; }
-    input[type=search] { width:100%; min-width:0; padding:11px 12px; font:inherit; border:1px solid var(--line); border-radius:8px; }
-    button { font:inherit; white-space:nowrap; padding:9px 15px; border:0; border-radius:8px; background:var(--accent); color:white; cursor:pointer; }
-    fieldset { margin:9px 0 0; padding:0; border:0; }
-    label { margin-right:14px; }
-    a { color:var(--accent); text-underline-offset:3px; overflow-wrap:anywhere; }
-    ol { padding:0; margin:0; list-style:none; }
-    li { padding:16px 18px; margin:0 0 10px; background:white; border:1px solid var(--line); border-radius:9px; }
-    h2 { font-size:18px; margin:4px 0; line-height:1.4; }
-    p { margin:6px 0; overflow-wrap:anywhere; }
-    .meta { font-size:13px; color:var(--muted); }
-  </style>
+  <link rel="stylesheet" href="{{ url_for('static', filename='search.css') }}">
+  <link rel="icon" type="image/jpeg" href="{{ url_for('static', filename='ustc-emblem.jpg') }}">
 </head>
 <body>
-<main>
-  <h1>中科大公开文件检索</h1>
-  <p class="intro">搜索中科大官网公开发布的办事表格、指南和通知。</p>
-  <form action="/" method="get" role="search" aria-label="文件检索">
-    <div class="bar">
-      <input type="search" name="q" aria-label="关键词" maxlength="120" value="{{ q }}" placeholder="例如：研究生休学申请表">
-      <button type="submit">搜索</button>
+  <header class="masthead">
+    <div class="shell brand">
+      <img class="emblem" src="{{ url_for('static', filename='ustc-emblem.jpg') }}"
+           width="72" height="72" alt="中国科学技术大学校徽">
+      <div class="brand-text">
+        <p class="university">中国科学技术大学</p>
+        <h1>中科大公开文件检索</h1>
+        <p class="intro">查找各部门发布的办事表格、指南和通知。</p>
+      </div>
+      <span class="course">课程实验</span>
     </div>
-    <fieldset aria-label="搜索范围">
-      <label><input type="radio" name="mode" value="full" {% if mode == 'full' %}checked{% endif %}> 标题＋正文</label>
-      <label><input type="radio" name="mode" value="title" {% if mode == 'title' %}checked{% endif %}> 仅标题</label>
-    </fieldset>
-  </form>
-  {% if error %}
-    <p role="alert">搜索服务暂未就绪，请检查本地 HBase 服务。</p>
-  {% elif q and not results %}
-    <p class="status" role="status">未找到匹配文件。试试更短的关键词，或搜索标题和正文。</p>
-  {% elif results %}
-    <p class="status" role="status">显示 {{ results|length }} 条最相关结果</p>
-    <ol>
-      {% for item in results %}
-        <li>
-          <div class="meta">{{ item.publisher }} · {{ item.type|upper }}{% if item.date %} · {{ item.date }}{% endif %}</div>
-          <h2><a href="{{ item.url }}">{{ item.title }}</a></h2>
-          <p>{{ item.summary }}</p>
-          {% if item.source_url and item.source_url != item.url %}<a class="meta" href="{{ item.source_url }}">来源页面</a>{% endif %}
-        </li>
-      {% endfor %}
-    </ol>
-  {% else %}
-    <p class="status">输入关键词开始搜索。</p>
-  {% endif %}
-</main>
+  </header>
+
+  <main class="shell archive">
+    <form id="search-form" class="query" action="{{ url_for('index') }}" method="get"
+          role="search" aria-label="文件检索">
+      <div class="query-field">
+        <label for="keyword" class="sr-only">关键词</label>
+        <svg class="search-icon" viewBox="0 0 24 24" width="22" height="22" fill="none"
+             stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4.5 4.5"/>
+        </svg>
+        <input id="keyword" type="search" name="q" value="{{ q }}" maxlength="120"
+               placeholder="例如：研究生休学申请表">
+      </div>
+      <button type="submit">搜索</button>
+    </form>
+
+    <aside class="filters" aria-labelledby="filters-title">
+      <h2 id="filters-title">筛选条件</h2>
+      <fieldset>
+        <legend>搜索范围</legend>
+        <label class="radio">
+          <input form="search-form" type="radio" name="mode" value="full" {% if mode == 'full' %}checked{% endif %}>
+          标题＋正文
+        </label>
+        <label class="radio">
+          <input form="search-form" type="radio" name="mode" value="title" {% if mode == 'title' %}checked{% endif %}>
+          仅标题
+        </label>
+      </fieldset>
+      <fieldset class="dates">
+        <legend>发布日期</legend>
+        {% for field, label, value in [('date_from', '起始日期', date_from), ('date_to', '截止日期', date_to)] %}
+          <div class="date-field">
+            <label for="{{ field }}">{{ label }}</label>
+            <input form="search-form" type="date" id="{{ field }}" name="{{ field }}" value="{{ value }}"
+              {% if field in date_errors or reversed_dates %}aria-invalid="true"
+              aria-describedby="{{ 'date_to' if reversed_dates else field }}-error"{% endif %}>
+            {% if field in date_errors %}
+              <p class="field-error" id="{{ field }}-error" role="alert">{{ date_errors[field] }}</p>
+            {% endif %}
+          </div>
+        {% endfor %}
+        <p class="hint">可只填一端，起止当天均计入。</p>
+      </fieldset>
+      <button class="apply" form="search-form" type="submit">应用筛选</button>
+      {% if date_from or date_to or date_errors %}
+        <a class="clear" href="{{ url_for('index', q=q, mode=mode, sort=sort) }}">清除日期</a>
+      {% endif %}
+    </aside>
+
+    <section class="results" aria-labelledby="results-title">
+      <div class="results-bar">
+        <h2 id="results-title">搜索结果</h2>
+        {% if results %}
+          <span class="result-count" role="status">显示 {{ results|length }} 条</span>
+        {% endif %}
+        {% if results and q %}
+          <div class="sort">
+            <label for="sort" class="sr-only">结果排序</label>
+            <select form="search-form" id="sort" name="sort">
+              <option value="relevance" {% if sort == 'relevance' %}selected{% endif %}>按相关度</option>
+              <option value="newest" {% if sort == 'newest' %}selected{% endif %}>最新发布</option>
+            </select>
+            <button id="apply-order" type="submit" form="search-form">排序</button>
+          </div>
+        {% else %}
+          <input type="hidden" form="search-form" name="sort" value="{{ sort }}">
+          {% if results %}<span class="order">最新发布</span>{% endif %}
+        {% endif %}
+      </div>
+
+      {% if (date_from or date_to) and not date_errors %}
+        <p class="date-chip">
+          发布日期：{% if date_from and date_to %}{{ date_from }} 至 {{ date_to }}{% elif date_from %}{{ date_from }} 起{% else %}截至 {{ date_to }}{% endif %}
+        </p>
+      {% endif %}
+      {% if date_errors %}
+        <p class="status">请检查发布日期后再搜索。</p>
+      {% elif error %}
+        <p class="status status-error" role="alert">搜索服务暂未就绪，请检查 HBase 服务。</p>
+      {% elif searched and not results %}
+        <p class="status" role="status">未找到匹配文件。可以缩短关键词或放宽日期范围。</p>
+      {% elif results %}
+        <ol class="result-list">
+          {% for item in results %}
+            <li class="result-card">
+              <div class="result-heading">
+                <h3><a href="{{ item.url }}">{{ item.title }}</a></h3>
+                {% if item.date %}
+                  <time datetime="{{ item.date }}">{{ item.date }}</time>
+                {% else %}
+                  <span class="undated">日期未标注</span>
+                {% endif %}
+              </div>
+              <p class="summary">{{ item.summary }}</p>
+              <div class="result-meta">
+                <span>{{ item.publisher }}</span>
+                <span class="filetype">{{ item.type|upper }}</span>
+                {% if item.source_url and item.source_url != item.url %}
+                  <a class="source" href="{{ item.source_url }}">来源页面 <span aria-hidden="true">↗</span></a>
+                {% endif %}
+              </div>
+            </li>
+          {% endfor %}
+        </ol>
+      {% else %}
+        <p class="status">输入关键词，或选择发布日期开始搜索。</p>
+      {% endif %}
+    </section>
+  </main>
+  <footer class="shell footer">大数据系统课程实验 · 信息以源站为准</footer>
+  <script>
+    const sort = document.getElementById("sort");
+    if (sort && sort.form && typeof sort.form.requestSubmit === "function") {
+      document.getElementById("apply-order").hidden = true;
+      sort.addEventListener("change", () => sort.form.requestSubmit());
+    }
+  </script>
 </body>
 </html>

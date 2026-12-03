@@ -5,6 +5,8 @@ import os
 import re
 from collections import defaultdict
 from contextlib import contextmanager
+from datetime import date
+from heapq import nsmallest
 from pathlib import Path
 
 import happybase
@@ -55,9 +57,27 @@ def count_tables(conn, prefix):
     }
 
 
+def parse_date(value):
+    """Accept only a real calendar date in YYYY-MM-DD form."""
+    if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value):
+        return None
+    try:
+        return date.fromisoformat(value)
+    except ValueError:
+        return None
+
+
+def _date_rank(value):
+    day = parse_date(value)
+    return -day.toordinal() if day else 0
+
+
 def rank_key(doc):
-    date_digits = doc["date"].replace("-", "")
-    return -doc["score"], -int(date_digits or "0"), doc["id"]
+    return -doc["score"], _date_rank(doc["date"]), doc["id"]
+
+
+def _newest_key(doc):
+    return _date_rank(doc["date"]), -doc["score"], doc["id"]
 
 
 def snippet(body, terms):
@@ -68,32 +88,49 @@ def snippet(body, terms):
     return ("…" if start else "") + body[start:end] + ("…" if end < len(body) else "")
 
 
-def search(query, mode="full", limit=10):
-    terms = tokens(query)[:24]
-    if not terms:
+def _candidate_rows(postings, docs, columns, terms, mode):
+    scores = defaultdict(int)
+    for term in terms:
+        for key, row in postings.scan(row_prefix=(term + "|").encode(), columns=[b"d:fields"]):
+            flags = int(row[b"d:fields"])
+            score = 3 * bool(flags & 1) + (int(bool(flags & 2)) if mode == "full" else 0)
+            if score:
+                scores[key.rsplit(b"|", 1)[1]] += score
+    candidates = list(scores)
+    for start in range(0, len(candidates), 200):
+        for key, row in docs.rows(candidates[start:start + 200], columns=columns):
+            yield row, scores[key]
+
+
+def search(query, mode="full", limit=10, *, date_from=None, date_to=None, sort="relevance"):
+    """Search indexed documents with optional inclusive datetime.date bounds."""
+    date_filter = date_from is not None or date_to is not None
+    query = query.strip()
+    terms = tokens(query)[:24] if query else []
+    if not terms and (query or not date_filter):
         return []
     with connect() as (conn, prefix):
-        docs, postings = conn.table(prefix + "docs"), conn.table(prefix + "postings")
-        scores = defaultdict(int)
-        for term in terms:
-            for key, row in postings.scan(row_prefix=(term + "|").encode(), columns=[b"d:fields"]):
-                flags = int(row[b"d:fields"])
-                score = 3 * bool(flags & 1) + (int(bool(flags & 2)) if mode == "full" else 0)
-                if score:
-                    scores[key.rsplit(b"|", 1)[1]] += score
-        if not scores:
-            return []
-        # Fetch metadata for ranked candidates; fetch bodies for display only.
-        candidates = list(scores)
+        docs = conn.table(prefix + "docs")
         columns = [f"d:{field}".encode() for field in META]
-        results = []
-        for start in range(0, len(candidates), 200):
-            for key, row in docs.rows(candidates[start:start + 200], columns=columns):
-                results.append({
+        if terms:
+            candidates = _candidate_rows(conn.table(prefix + "postings"), docs, columns, terms, mode)
+        else:
+            candidates = ((row, 0) for _, row in docs.scan(columns=columns, batch_size=200))
+
+        def matching():
+            for row, score in candidates:
+                if date_filter:
+                    day = parse_date(row.get(b"d:date", b"").decode())
+                    if day is None or (date_from and day < date_from) or (date_to and day > date_to):
+                        continue
+                yield {
                     **{field: row.get(f"d:{field}".encode(), b"").decode() for field in META},
-                    "score": scores[key],
-                })
-        results = sorted(results, key=rank_key)[:limit]
+                    "score": score,
+                }
+
+        order = _newest_key if not terms or sort == "newest" else rank_key
+        # Limit after filtering and read bodies only for results on the page.
+        results = nsmallest(limit, matching(), key=order)
         rows = dict(docs.rows([doc["id"].encode() for doc in results], columns=[b"d:body"])) if results else {}
         for doc in results:
             body = rows.get(doc["id"].encode(), {}).get(b"d:body", b"").decode()

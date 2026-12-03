@@ -47,9 +47,9 @@ def run(cases, rounds):
         token_cpu.append(1000 * (time.thread_time() - start))
         return result
 
-    def measured_search(query, mode):
+    def measured_search(query, mode, **options):
         start = time.thread_time()
-        result = store.search(query, mode)
+        result = store.search(query, mode, **options)
         server_cpu.append(1000 * (time.thread_time() - start))
         return result
 

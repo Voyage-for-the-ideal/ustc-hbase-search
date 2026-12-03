@@ -83,8 +83,8 @@ class Tests(unittest.TestCase):
     def test_web_empty_missing_and_escaped(self):
         calls = []
 
-        def fake(query, mode):
-            calls.append((query, mode))
+        def fake(query, mode, **options):
+            calls.append((query, mode, options))
             return []
 
         client = create_app(fake).test_client()
@@ -94,7 +94,9 @@ class Tests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn("未找到匹配文件".encode(), response.data)
         self.assertIn(b"&lt;script&gt;", response.data)
-        self.assertEqual(calls, [("<script>", "title")])
+        self.assertEqual(calls, [("<script>", "title", {
+            "date_from": None, "date_to": None, "sort": "relevance",
+        })])
 
 
 if __name__ == "__main__":
