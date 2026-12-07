@@ -1,21 +1,28 @@
-# 中科大公开文件检索
+# 中科大公开文件检索 · 运行手册
+
+[返回项目首页](../README.md)
 
 检索中科大官网公开文件，优先采集中科大官网公开发布的表格、下载文档和办事指南。HDFS 存语料，YARN MapReduce 构建倒排索引，HBase 提供在线检索。
 
 - [最新验收](RESULTS.md) · [逐站、逐栏目统计](reports/coverage.json) · [上一轮验收与性能测量](reports/second-pass.md) · [首轮验收](reports/first-pass.md)
 - [23 个参考站点及补充站点](config/reference_sites.json) · [从 GitHub 部署到 Linux](docs/github-linux.md)
 
-## 在 Ubuntu 24.04 x86_64（或 WSL）运行
+## 安装依赖
 
-从 Ubuntu shell 进入本目录。默认把软件包、虚拟环境、日志和服务数据放在 `~/.local/ustc-hbase-search`。网页、HBase Thrift 等端点绑定本机回环地址；保留入站防火墙，YARN Shuffle 使用 Hadoop 默认监听方式。请勿与占用相同端口的集群同时运行。
+在 Ubuntu 24.04 x86_64（或 WSL）的 Ubuntu 终端中进入本目录。默认把软件包、虚拟环境、日志和服务数据放在 `~/.local/ustc-hbase-search`。网页、HBase Thrift 等端点绑定本机回环地址；保留入站防火墙，YARN Shuffle 使用 Hadoop 默认监听方式。请勿与占用相同端口的集群同时运行。
 
 ```bash
 sudo apt-get update
 sudo apt-get install -y openjdk-11-jdk-headless python3-venv curl antiword
 export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
 bash scripts/install.sh
+```
+
+## 启动集群并验证
+
+```bash
 bash scripts/cluster.sh start
-py="$HOME/.local/ustc-hbase-search/venv/bin/python"
+py="${USTC_HOME:-$HOME/.local/ustc-hbase-search}/venv/bin/python"
 "$py" -m unittest discover -s tests -v
 ```
 
@@ -25,6 +32,8 @@ py="$HOME/.local/ustc-hbase-search/venv/bin/python"
 USTC_TABLE_PREFIX=ustc_smoke_ bash scripts/build.sh tests/fixture.jsonl
 USTC_TABLE_PREFIX=ustc_smoke_ "$py" -m ustc_search query 原件
 ```
+
+## 采集、建索引与运行网页
 
 采集语料、建索引并启动搜索：
 
@@ -45,6 +54,10 @@ bash scripts/build.sh data/wave3/corpus.jsonl
 关键词和发布日期可单独使用，也可组合。日期范围可只填一端，含起止当天；按日期筛选时，仅显示标有有效日期的文件。关键词检索默认按相关度排序，可切换到最新发布；只按日期时默认显示最新发布。每次最多展示 10 条。
 
 日期来自索引里的源站日期字段；附件可能沿用来源页面的日期。校徽采用[中国科学技术大学校方发布的标准蓝色版本](https://djyszw.ustc.edu.cn/info/1070/6835.htm)，图片由本地服务提供。
+
+## 补齐已有快照的日期
+
+对缺少日期的记录，可核对源站后，在语料 JSONL 的副本中补充 `date` 字段（格式为 `YYYY-MM-DD`），并另记日期出处。保留原快照，用新表前缀导入补齐后的语料；启动网页时沿用该前缀。
 
 ## 重跑验收
 
