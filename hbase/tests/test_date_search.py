@@ -163,6 +163,15 @@ class WebTests(unittest.TestCase):
                 self.assertIn('value="研究生"', page)
         self.run_search.assert_not_called()
 
+    def test_archive_brand_and_public_source_link(self):
+        page = self.client.get("/").get_data(as_text=True)
+        self.assertNotIn("课程实验", page)
+        self.assertIn('alt="中国科学技术大学校徽"', page)
+        self.assertIn(
+            'href="https://github.com/Voyage-for-the-ideal/ustc-hbase-search">源代码仓库（GitHub）',
+            page,
+        )
+
     def test_service_error_and_local_assets(self):
         self.run_search.side_effect = OSError("connection closed")
         with self.assertLogs(level="ERROR"):

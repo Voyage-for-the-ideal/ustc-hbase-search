@@ -1,9 +1,9 @@
 # 中科大公开文件检索
 
-大数据系统课程实验：优先采集中科大官网公开发布的表格、下载文档和办事指南。HDFS 存语料，YARN MapReduce 构建倒排索引，HBase 提供在线检索。
+检索中科大官网公开文件，优先采集中科大官网公开发布的表格、下载文档和办事指南。HDFS 存语料，YARN MapReduce 构建倒排索引，HBase 提供在线检索。
 
 - [最新验收](RESULTS.md) · [逐站、逐栏目统计](reports/coverage.json) · [上一轮验收与性能测量](reports/second-pass.md) · [首轮验收](reports/first-pass.md)
-- [23 个作业参考站点及补充站点](config/reference_sites.json) · [从私有 GitHub 仓库直接部署到 Linux](docs/github-linux.md)
+- [23 个参考站点及补充站点](config/reference_sites.json) · [从 GitHub 部署到 Linux](docs/github-linux.md)
 
 ## 在 Ubuntu 24.04 x86_64（或 WSL）运行
 

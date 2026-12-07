@@ -17,7 +17,6 @@
         <h1>中科大公开文件检索</h1>
         <p class="intro">查找各部门发布的办事表格、指南和通知。</p>
       </div>
-      <span class="course">课程实验</span>
     </div>
   </header>
 
@@ -130,7 +129,10 @@
       {% endif %}
     </section>
   </main>
-  <footer class="shell footer">大数据系统课程实验 · 信息以源站为准</footer>
+  <footer class="shell footer">
+    <span>信息以源站为准</span>
+    <a href="https://github.com/Voyage-for-the-ideal/ustc-hbase-search">源代码仓库（GitHub）</a>
+  </footer>
   <script>
     const sort = document.getElementById("sort");
     if (sort && sort.form && typeof sort.form.requestSubmit === "function") {
